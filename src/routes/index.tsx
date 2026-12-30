@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { DotWave } from "@/components/dot-wave";
 import { ProjectBlock } from "@/components/project-block";
 import { projects, siteName } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -41,7 +42,7 @@ function Index() {
           </nav>
         </header>
 
-        <div className="mx-auto max-w-[90rem] px-5 pt-16 text-center sm:px-8 sm:pt-28">
+        <div className="mx-auto max-w-[90rem] px-5 pt-14 text-center sm:px-8 sm:pt-20">
           <h1 className="display mx-auto max-w-[13ch] text-[clamp(2.6rem,8.6vw,8.25rem)]">
             Digital products, from idea to live.
           </h1>
@@ -49,12 +50,14 @@ function Index() {
             Web apps, tools and games, designed and built end to end.
           </p>
         </div>
+
+        <DotWave className="mt-6 block h-60 w-full sm:mt-8 sm:h-88" />
       </section>
 
       <section
         id="capabilities"
         aria-labelledby="capabilities-title"
-        className="mx-auto max-w-[90rem] scroll-mt-4 px-3 pt-24 pb-8 sm:px-5 sm:pt-36"
+        className="mx-auto max-w-[90rem] scroll-mt-4 px-3 pt-10 pb-8 sm:px-5 sm:pt-14"
       >
         <h2 id="capabilities-title" className="display text-center text-[clamp(2.5rem,8vw,6rem)]">
           Capabilities
