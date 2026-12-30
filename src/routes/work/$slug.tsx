@@ -48,13 +48,13 @@ function ProjectNotFound() {
 
 function ProjectPage() {
   const { project, next } = Route.useLoaderData();
-  const { screens, facts } = project;
+  const { facts } = project;
 
   return (
     <main>
       <section
         style={{ viewTransitionName: `project-${project.slug}` }}
-        className={cn("overflow-hidden", project.tone)}
+        className={cn("lovable-glow overflow-hidden text-lovable-ink", project.mix)}
       >
         <div className="mx-auto max-w-[90rem] px-5 sm:px-8">
           <Link
@@ -67,8 +67,16 @@ function ProjectPage() {
             All projects
           </Link>
 
-          <div className="flex flex-col items-center pt-8 text-center sm:pt-12">
-            <h1 className="display max-w-full text-[clamp(2.4rem,8vw,7.5rem)]">{project.name}</h1>
+          <div className="flex flex-col items-center pt-10 pb-20 text-center sm:pt-14 sm:pb-28">
+            <span
+              aria-hidden="true"
+              className="display text-[clamp(7rem,24vw,20rem)] leading-[0.85] text-background"
+            >
+              {project.figure}
+            </span>
+            <h1 className="display mt-6 max-w-full text-[clamp(2.4rem,8vw,7.5rem)]">
+              {project.name}
+            </h1>
             <p className="mt-5 max-w-[36ch] text-xl text-balance leading-snug sm:text-2xl">
               {project.summary}
             </p>
@@ -83,38 +91,6 @@ function ProjectPage() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </div>
-
-          {screens ? (
-            <div
-              className={cn(
-                "relative mx-auto mt-12 mb-14 max-w-6xl sm:mt-16 sm:mb-24",
-                screens.phoneImage && "pb-[14%]",
-              )}
-            >
-              <img
-                src={screens.image}
-                alt={screens.alt}
-                width={1400}
-                height={875}
-                fetchPriority="high"
-                className={cn(
-                  "screen-shadow h-auto rounded-lg sm:rounded-2xl",
-                  screens.phoneImage ? "w-[90%]" : "w-full",
-                )}
-              />
-              {screens.phoneImage && (
-                <img
-                  src={screens.phoneImage}
-                  alt={`${project.name} on a phone`}
-                  width={640}
-                  height={1385}
-                  className="screen-shadow absolute right-0 bottom-0 h-auto w-[25%] rounded-xl sm:rounded-[1.75rem]"
-                />
-              )}
-            </div>
-          ) : (
-            <div className="h-20 sm:h-28" />
-          )}
         </div>
       </section>
 

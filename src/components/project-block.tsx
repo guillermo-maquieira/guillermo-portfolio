@@ -12,17 +12,26 @@ export function ProjectBlock({ project }: { project: Project }) {
       viewTransition
       style={{ viewTransitionName: `project-${project.slug}` }}
       className={cn(
-        "group flex w-full flex-col items-center justify-center gap-4 rounded-3xl px-6 py-9 text-center transition-[border-radius] duration-500 ease-out hover:rounded-[5rem] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none sm:gap-5 sm:px-10 sm:py-12",
-        project.tone,
+        "lovable-glow group flex w-full flex-col overflow-hidden rounded-3xl p-6 text-left text-lovable-ink focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:p-9",
+        project.mix,
       )}
     >
-      <span className="text-base font-medium sm:text-lg">{project.capability}</span>
-      <span className="display text-[clamp(2rem,4.6vw,4.25rem)]">{project.hook}</span>
-      <span className="inline-flex items-center gap-2 text-base font-semibold sm:text-lg">
-        {project.name}
+      <span className="text-base font-semibold sm:text-lg">{project.capability}</span>
+      <span
+        aria-hidden="true"
+        className="display my-8 -ml-1 origin-left text-[clamp(6.5rem,24vw,13rem)] leading-[0.8] whitespace-nowrap text-background transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none sm:my-10 lg:text-[clamp(7.5rem,12.5vw,12rem)]"
+      >
+        {project.figure}
+      </span>
+      <span className="display mt-auto text-[clamp(2rem,4.4vw,3.5rem)]">{project.hook}</span>
+      <span className="mt-4 text-lg leading-snug font-medium text-pretty sm:text-xl">
+        {project.pitch}
+      </span>
+      <span className="mt-7 inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-lovable-ink px-6 font-semibold text-background">
+        Explore {project.name}
         <ArrowRight
           aria-hidden="true"
-          className="size-5 transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none"
+          className="size-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
         />
       </span>
     </Link>

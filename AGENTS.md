@@ -32,4 +32,4 @@ use the editor.
 ## Project rules
 
 - Portfolio content (projects with their capability, and the site name) lives in `src/data/portfolio.ts`; pages only render it. Why: adding a project must not touch layout.
-- Project screenshots must not show real third-party names or data. Why: some featured apps list real people.
+- The site uses no images; project cards are drawn with text and the `mix-*` colour utilities. Why: the owner wants a clean, text-only site.
