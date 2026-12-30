@@ -10,6 +10,9 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { SiteFooter } from "@/components/site-footer";
+import { siteName } from "@/data/portfolio";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,10 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Portfolio — Web apps, tools and games" },
-      { name: "description", content: "A portfolio of working web apps, tools and games." },
-      { property: "og:title", content: "Portfolio — Web apps, tools and games" },
-      { property: "og:description", content: "A portfolio of working web apps, tools and games." },
+      { title: `${siteName} — Web apps, tools and games` },
+      { name: "description", content: "Web apps, tools and games, designed, built and online." },
+      { property: "og:title", content: `${siteName} — Web apps, tools and games` },
+      {
+        property: "og:description",
+        content: "Web apps, tools and games, designed, built and online.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -93,7 +99,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap",
       },
       {
         rel: "stylesheet",
@@ -129,6 +135,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <SiteFooter />
     </QueryClientProvider>
   );
 }

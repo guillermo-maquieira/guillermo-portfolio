@@ -1,11 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { capabilities, projects } from "@/data/portfolio";
+import { ProjectTile } from "@/components/project-tile";
+import { siteName, findProject, projects, capabilities } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
 
-const TITLE = "Portfolio — Web apps, tools and games";
+const TITLE = `${siteName} — Web apps, tools and games`;
 const DESCRIPTION =
-  "A portfolio of working web apps: live data, practical AI, tracking tools and learning games.";
+  "Digital products designed, built and online: job data, AI tools, tracking apps and learning games.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,104 +22,111 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const contactLinkClass =
-  "inline-flex size-11 items-center justify-center rounded-md text-foreground transition-colors hover:bg-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const heroScreens = [
+  { slug: "job-watcher", className: "left-[-8%] top-[14%] w-[46%] -rotate-6" },
+  { slug: "one-week", className: "right-[-8%] top-[14%] w-[46%] rotate-6" },
+  { slug: "llm-finder", className: "left-[21%] top-0 w-[58%]" },
+];
+
+const navClass =
+  "rounded-full px-3 py-2.5 transition-colors hover:bg-signal-foreground hover:text-signal focus-visible:outline-2 focus-visible:outline-signal-foreground sm:px-4";
 
 function Index() {
   return (
-    <div className="mx-auto max-w-6xl px-5 sm:px-8">
-      <main>
-        <section className="pt-20 pb-16 sm:pt-32 sm:pb-24">
-          <h1 className="max-w-[17ch] text-[2.75rem] leading-[1.02] font-semibold tracking-tight text-balance sm:text-7xl">
-            I turn ideas into web apps people can use.
+    <main>
+      <section className="overflow-hidden bg-signal text-signal-foreground">
+        <header className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-4 sm:px-8 sm:py-6">
+          <p className="display text-lg whitespace-nowrap sm:text-xl">{siteName}</p>
+          <nav aria-label="Main" className="-mr-3 flex text-sm font-medium sm:text-base">
+            <a href="#work" className={navClass}>
+              Work
+            </a>
+            <a href="#capabilities" className={navClass}>
+              Capabilities
+            </a>
+            <a href="#contact" className={cn(navClass, "max-sm:hidden")}>
+              Contact
+            </a>
+          </nav>
+        </header>
+
+        <div className="mx-auto max-w-[90rem] px-5 pt-10 text-center sm:px-8 sm:pt-14">
+          <h1 className="display mx-auto max-w-[13ch] text-[clamp(2.6rem,8.6vw,8.25rem)]">
+            Digital products, from idea to live.
           </h1>
-          <p className="mt-7 max-w-[46ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            From first concept to a published product. Every project on this page is online, so you
-            can open it and see for yourself.
+          <p className="mx-auto mt-6 max-w-[40ch] text-lg text-balance leading-snug font-medium sm:text-2xl">
+            Web apps, tools and games, designed and built end to end.
           </p>
-        </section>
-
-        <section aria-labelledby="capabilities">
-          <h2 id="capabilities" className="text-2xl font-semibold tracking-tight">
-            What I can do
-          </h2>
-          <dl className="mt-6 border-t border-foreground">
-            {capabilities.map((item) => (
-              <div
-                key={item.title}
-                className="grid gap-1 border-b py-5 md:grid-cols-2 md:gap-10 md:py-6"
-              >
-                <dt className="text-lg font-medium">{item.title}</dt>
-                <dd className="max-w-[52ch] leading-relaxed text-muted-foreground">
-                  {item.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section aria-labelledby="projects" className="pt-20 sm:pt-28">
-          <h2 id="projects" className="text-2xl font-semibold tracking-tight">
-            Projects
-          </h2>
-          <ul className="mt-6 grid gap-x-10 gap-y-14 md:grid-cols-2 md:gap-y-20">
-            {projects.map((project, index) => (
-              <li key={project.name}>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block rounded-md focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-primary"
-                >
-                  <div className="overflow-hidden rounded-md border bg-secondary transition-colors group-hover:border-primary">
-                    <img
-                      src={project.image}
-                      alt={project.alt}
-                      width={1400}
-                      height={875}
-                      loading={index < 2 ? "eager" : "lazy"}
-                      className="aspect-[16/10] w-full object-cover"
-                    />
-                  </div>
-                  <div className="mt-5 flex items-start justify-between gap-4">
-                    <h3 className="text-xl font-semibold tracking-tight transition-colors group-hover:text-primary">
-                      {project.name}
-                    </h3>
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="mt-1 size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
-                    />
-                  </div>
-                  <p className="mt-1.5 max-w-[52ch] leading-relaxed text-muted-foreground">
-                    {project.description}
-                  </p>
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </main>
-
-      <footer className="mt-24 flex items-center justify-between gap-4 border-t border-foreground py-6 sm:mt-32">
-        <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Guillermo Maquieira
-        </p>
-        <div className="-mr-3 flex shrink-0">
-          <a
-            href="https://www.linkedin.com/in/guillermoramiromaquieira"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile (opens in a new tab)"
-            className={contactLinkClass}
-          >
-            <Linkedin aria-hidden="true" className="size-5" />
-          </a>
-          <a href="mailto:guimaq@gmail.com" aria-label="Send an email" className={contactLinkClass}>
-            <Mail aria-hidden="true" className="size-5" />
-          </a>
         </div>
-      </footer>
-    </div>
+
+        <div className="relative mx-auto mt-10 h-[33vw] max-h-[34rem] max-w-[90rem] sm:mt-14 sm:h-[31vw]">
+          {heroScreens.map((screen) => {
+            const project = findProject(screen.slug);
+            if (!project) return null;
+            return (
+              <div key={screen.slug} className={cn("absolute", screen.className)}>
+                <img
+                  src={project.image}
+                  alt=""
+                  width={1400}
+                  height={875}
+                  fetchPriority={screen.slug === "llm-finder" ? "high" : "auto"}
+                  className="rise-in screen-shadow h-auto w-full rounded-lg sm:rounded-2xl"
+                />
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        id="work"
+        aria-labelledby="work-title"
+        className="mx-auto max-w-[90rem] scroll-mt-4 px-3 pt-20 pb-3 sm:px-5 sm:pt-28 sm:pb-5"
+      >
+        <h2 id="work-title" className="display px-2 text-5xl sm:px-3 sm:text-7xl">
+          Selected work
+        </h2>
+        <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectTile key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+        className="mx-auto max-w-[90rem] scroll-mt-4 px-5 py-20 sm:px-8 sm:py-32"
+      >
+        <h2 id="capabilities-title" className="display text-5xl sm:text-7xl">
+          Capabilities
+        </h2>
+        <ul className="mt-10 grid gap-x-10 gap-y-14 sm:mt-14 sm:grid-cols-2 xl:grid-cols-4">
+          {capabilities.map((capability) => {
+            const project = findProject(capability.projectSlug);
+            if (!project) return null;
+            return (
+              <li key={capability.title} className="flex flex-col items-start">
+                <h3 className="display max-w-[12ch] text-3xl leading-none">{capability.title}</h3>
+                <p className="mt-4 max-w-[38ch] text-lg leading-snug text-muted-foreground">
+                  {capability.description}
+                </p>
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: project.slug }}
+                  className={cn(
+                    "mt-6 inline-flex min-h-11 items-center rounded-full px-5 py-2 font-semibold transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground",
+                    project.tone,
+                  )}
+                >
+                  See {project.name}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </main>
   );
 }
