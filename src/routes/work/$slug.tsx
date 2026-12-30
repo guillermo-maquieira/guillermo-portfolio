@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { ProjectBlock } from "@/components/project-block";
-import { siteName, findProject, projects } from "@/data/portfolio";
+import { projects, siteName } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work/$slug")({
