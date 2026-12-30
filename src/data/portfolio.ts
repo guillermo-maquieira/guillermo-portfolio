@@ -22,56 +22,36 @@ export interface Project {
   url: string;
   /** Colour field classes, from the tokens in styles.css. */
   tone: string;
-  size: "wide" | "narrow";
-  image: string;
-  phoneImage?: string;
-  alt: string;
+  /** What the project shows can be built, in a few words. */
+  capability: string;
+  /** The large, catchy line people click. */
+  hook: string;
   summary: string;
-  facts: string[];
+  facts?: string[];
+  screens?: {
+    image: string;
+    alt: string;
+    phoneImage?: string;
+  };
 }
 
-export interface Capability {
-  title: string;
-  description: string;
-  projectSlug: string;
-}
-
-/** Each capability must describe something its linked project really does. */
-export const capabilities: Capability[] = [
-  {
-    title: "Self-updating data products",
-    description:
-      "Job Watcher re-reads public job boards every hour, with nobody pressing a button.",
-    projectSlug: "job-watcher",
-  },
-  {
-    title: "Integrations",
-    description: "Prácticas de Laboratorio reads code from GitHub and turns it into a score.",
-    projectSlug: "practicas-de-laboratorio",
-  },
-  {
-    title: "Apps with private accounts",
-    description: "In Charge Surprise, people sign in and see only their own services and charges.",
-    projectSlug: "charge-surprise",
-  },
-  {
-    title: "Educational games",
-    description:
-      "Fruit Math teaches multiplication across 121 levels, each one unlocking the next.",
-    projectSlug: "fruit-math",
-  },
-];
-
+/**
+ * Every project shown under Capabilities, in order. A new one needs only the required fields.
+ * `capability`, `hook`, `summary` and `facts` must describe what the project really does.
+ */
 export const projects: Project[] = [
   {
     slug: "job-watcher",
     name: "Job Watcher",
     url: "https://job-watcher.lovable.app",
     tone: "bg-sun text-sun-foreground",
-    size: "wide",
-    image: jobWatcher.url,
-    phoneImage: jobWatcherPhone.url,
-    alt: "Job Watcher home page, listing job offers in Latin America and Spain",
+    capability: "Self-updating data",
+    hook: "Fresh jobs, every hour.",
+    screens: {
+      image: jobWatcher.url,
+      phoneImage: jobWatcherPhone.url,
+      alt: "Job Watcher home page, listing job offers in Latin America and Spain",
+    },
     summary: "Who is hiring in Latin America and Spain, updated every hour.",
     facts: [
       "Reads companies' public job boards every hour.",
@@ -84,10 +64,13 @@ export const projects: Project[] = [
     name: "Fruit Math",
     url: "https://fruit-math.lovable.app",
     tone: "bg-leaf text-leaf-foreground",
-    size: "narrow",
-    image: fruitMath.url,
-    phoneImage: fruitMathPhone.url,
-    alt: "Fruit Math start screen with a progress bar and play button",
+    capability: "Educational games",
+    hook: "Times tables, but juicy.",
+    screens: {
+      image: fruitMath.url,
+      phoneImage: fruitMathPhone.url,
+      alt: "Fruit Math start screen with a progress bar and play button",
+    },
     summary: "Multiplication practice that plays like a game.",
     facts: [
       "121 levels, from 0 × 0 to 10 × 10.",
@@ -100,10 +83,13 @@ export const projects: Project[] = [
     name: "Charge Surprise",
     url: "https://charge-surprise.lovable.app",
     tone: "bg-peach text-peach-foreground",
-    size: "narrow",
-    image: chargeSurprise.url,
-    phoneImage: chargeSurprisePhone.url,
-    alt: "Charge Surprise home page showing a flagged $29 charge",
+    capability: "Apps with private accounts",
+    hook: "Catch the charge that crept up.",
+    screens: {
+      image: chargeSurprise.url,
+      phoneImage: chargeSurprisePhone.url,
+      alt: "Charge Surprise home page showing a flagged $29 charge",
+    },
     summary: "Spots the charge that costs more than it should.",
     facts: [
       "Each service has the amount you expect to pay.",
@@ -116,10 +102,13 @@ export const projects: Project[] = [
     name: "LLM Finder",
     url: "https://llm-finder.lovable.app",
     tone: "bg-night text-night-foreground",
-    size: "wide",
-    image: llmFinder.url,
-    phoneImage: llmFinderPhone.url,
-    alt: "LLM Finder home page with a terminal demonstration",
+    capability: "AI model comparison",
+    hook: "Free AI, one paste away.",
+    screens: {
+      image: llmFinder.url,
+      phoneImage: llmFinderPhone.url,
+      alt: "LLM Finder home page with a terminal demonstration",
+    },
     summary: "The shortest path to a free AI model.",
     facts: [
       "Compares free models by provider, access and use.",
@@ -132,10 +121,13 @@ export const projects: Project[] = [
     name: "Prácticas de Laboratorio",
     url: "https://practicas-de-laboratorio.lovable.app",
     tone: "bg-wine text-wine-foreground",
-    size: "wide",
-    image: practicas.url,
-    phoneImage: practicasPhone.url,
-    alt: "Table of student repositories with progress and review columns",
+    capability: "Integrations",
+    hook: "A whole class of code, at a glance.",
+    screens: {
+      image: practicas.url,
+      phoneImage: practicasPhone.url,
+      alt: "Table of student repositories with progress and review columns",
+    },
     summary: "A whole class of code projects, reviewed in one table.",
     facts: [
       "Reads each student's repository from GitHub.",
@@ -148,10 +140,13 @@ export const projects: Project[] = [
     name: "Falso Dilema",
     url: "https://falso-dilema.lovable.app",
     tone: "bg-sky text-sky-foreground",
-    size: "narrow",
-    image: falsoDilema.url,
-    phoneImage: falsoDilemaPhone.url,
-    alt: "Falso Dilema quiz question made of emojis",
+    capability: "Quizzes and voting",
+    hook: "Pizza or burger? Pick a side.",
+    screens: {
+      image: falsoDilema.url,
+      phoneImage: falsoDilemaPhone.url,
+      alt: "Falso Dilema quiz question made of emojis",
+    },
     summary: "Emoji dilemmas, and what everyone else chose.",
     facts: [
       "Every question is a set of emojis with two or three answers.",
@@ -164,10 +159,13 @@ export const projects: Project[] = [
     name: "Code Advent",
     url: "https://code-advent.lovable.app",
     tone: "bg-berry text-berry-foreground",
-    size: "narrow",
-    image: codeAdvent.url,
-    phoneImage: codeAdventPhone.url,
-    alt: "Code Advent home page with a Christmas puzzle calendar",
+    capability: "Bilingual puzzle calendars",
+    hook: "Twelve doors. Twelve days of Python.",
+    screens: {
+      image: codeAdvent.url,
+      phoneImage: codeAdventPhone.url,
+      alt: "Code Advent home page with a Christmas puzzle calendar",
+    },
     summary: "Twelve December days of Python puzzles.",
     facts: [
       "A calendar of 12 doors that unlock by date.",
@@ -180,9 +178,12 @@ export const projects: Project[] = [
     name: "One Week",
     url: "https://one-week.lovable.app",
     tone: "bg-indigo text-indigo-foreground",
-    size: "wide",
-    image: oneWeek.url,
-    alt: "One Week calendar with meetings across seven days",
+    capability: "Weekly planning",
+    hook: "Seven days. One screen.",
+    screens: {
+      image: oneWeek.url,
+      alt: "One Week calendar with meetings across seven days",
+    },
     summary: "The week's meetings on a single screen.",
     facts: [
       "Shows all seven days side by side.",
