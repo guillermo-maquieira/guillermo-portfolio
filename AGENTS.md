@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio content (projects and capabilities) lives in `src/data/portfolio.ts`; pages only render it. Why: adding a project must not touch layout.
+- Project screenshots must not show real third-party names or data. Why: some featured apps list real people.
