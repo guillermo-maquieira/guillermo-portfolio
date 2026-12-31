@@ -1,17 +1,14 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
-import { ProjectBlock } from "@/components/project-block";
 import { projects, siteName } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work/$slug")({
   loader: ({ params }) => {
-    const index = projects.findIndex((item) => item.slug === params.slug);
-    const project = projects[index];
-    const next = projects[(index + 1) % projects.length];
-    if (!project || !next) throw notFound();
-    return { project, next };
+    const project = projects.find((item) => item.slug === params.slug);
+    if (!project) throw notFound();
+    return { project };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -47,7 +44,7 @@ function ProjectNotFound() {
 }
 
 function ProjectPage() {
-  const { project, next } = Route.useLoaderData();
+  const { project } = Route.useLoaderData();
   const { facts } = project;
 
   return (
@@ -94,8 +91,20 @@ function ProjectPage() {
         </div>
       </section>
 
+      <section aria-labelledby="about-title" className="px-5 pt-16 sm:px-8 sm:pt-24">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 id="about-title" className="text-xl font-semibold">
+            About the project
+          </h2>
+          <p className="mt-6 text-xl leading-relaxed text-pretty sm:text-2xl">{project.pitch}</p>
+          <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+            {project.description}
+          </p>
+        </div>
+      </section>
+
       {facts && (
-        <section aria-labelledby="facts-title" className="px-5 py-20 sm:px-8 sm:py-28">
+        <section aria-labelledby="facts-title" className="px-5 py-16 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-5xl text-center">
             <h2 id="facts-title" className="text-xl font-semibold">
               What it does
@@ -113,16 +122,6 @@ function ProjectPage() {
           </div>
         </section>
       )}
-
-      <section
-        aria-labelledby="next-title"
-        className="mx-auto max-w-[90rem] px-3 pt-5 pb-5 text-center sm:px-5"
-      >
-        <h2 id="next-title" className="mb-5 text-xl font-semibold">
-          Next project
-        </h2>
-        <ProjectBlock project={next} />
-      </section>
     </main>
   );
 }
